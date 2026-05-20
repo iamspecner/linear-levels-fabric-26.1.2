@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "linear-levels",
+	"version": "${version}",
+	"name": "Linear Levels",
+	"description": "Makes Minecrafts level system linear",
+	"authors": [
+		"iamspecner"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/linear-levels/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.iamspecner.linearlevels.LinearLevels"
+		],
+		"client": [
+			"com.iamspecner.linearlevels.LinearLevelsClient"
+		],
+		"fabric-datagen": [
+			"com.iamspecner.linearlevels.LinearLevelsDataGenerator"
+		],
+		"modmenu": [
+			"com.iamspecner.linearlevels.ModMenuIntegration"
+		]
+	},
+	"mixins": [
+		"linear-levels.mixins.json",
+		{
+			"config": "linear-levels.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.2",
+		"minecraft": "~26.1.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
